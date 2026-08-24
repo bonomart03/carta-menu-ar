@@ -1,26 +1,157 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-gold: var(--gold);
+  --color-ember: var(--ember);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== Carta AR — paleta BRASA · cálido oscuro (parrilla) =====
+   El calor domina: base marrón-rojiza oscura y envolvente para que la comida
+   brille encima. Rojo y ámbar funcionan como fuego/brasa para la acción. */
+:root {
+  color-scheme: dark;
+
+  /* Acción · rojo brasa */
+  --primary: #e5432e;
+  --primary-foreground: #fff4ee;
+  --ring: #e5432e;
+  --ember: #e5432e;
+
+  /* Acento · ámbar fuego (etiquetas / precios / glifos) */
+  --gold: #f7a13a;
+
+  /* Fondos · marrón-rojizo oscuro cálido (nada de blanco/negro puro) */
+  --background: #1a0f0a; /* base envolvente tipo brasa */
+  --card: #2a1710; /* tarjeta cálida */
+  --card-foreground: #f7e9d8;
+  --popover: #24130d;
+  --popover-foreground: #f7e9d8;
+  --muted: #2c1810;
+  --muted-foreground: #c3a389;
+  --secondary: #35201533; /* usado en chips, semitransparente cálido */
+  --secondary-foreground: #f0d9c2;
+  --accent: #3a2013;
+  --accent-foreground: #f7a13a;
+  --border: #482716;
+  --input: #482716;
+
+  /* Texto · crema cálida */
+  --foreground: #f7e9d8;
+
+  --destructive: #ff6b5e;
+  --radius: 0.95rem;
+
+  --chart-1: #e5432e;
+  --chart-2: #f7a13a;
+  --chart-3: #c9331f;
+  --chart-4: #a9713f;
+  --chart-5: #6d3f22;
+  --sidebar: #24130d;
+  --sidebar-foreground: #f7e9d8;
+  --sidebar-primary: #e5432e;
+  --sidebar-primary-foreground: #fff4ee;
+  --sidebar-accent: #3a2013;
+  --sidebar-accent-foreground: #f7a13a;
+  --sidebar-border: #482716;
+  --sidebar-ring: #e5432e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Brasa envolvente: calor rojo arriba, ámbar abajo */
+    background-image:
+      radial-gradient(120% 50% at 50% -8%, rgba(229, 67, 46, 0.22), transparent 60%),
+      radial-gradient(100% 60% at 50% 118%, rgba(247, 161, 58, 0.12), transparent 62%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-heading), "Iowan Old Style", Georgia, serif;
+  }
+  ::selection {
+    background: rgba(229, 67, 46, 0.3);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .rule-ornament {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: var(--primary);
+  }
+  .rule-ornament::before,
+  .rule-ornament::after {
+    content: ""; height: 1px; width: 46px;
+    background: linear-gradient(90deg, transparent, var(--primary));
+  }
+  .rule-ornament::after { transform: scaleX(-1); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; animation: riseIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
 }
